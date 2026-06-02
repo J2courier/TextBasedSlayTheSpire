@@ -77,7 +77,7 @@ public:
     virtual int attackRoll() = 0;
 
     void displayHp() const {
-        cout << "      " << name << " HP: " << currentHp
+        cout << "  " << name << " HP: " << currentHp
              << " / " << maxHp << endl;
     }
 };
@@ -187,13 +187,13 @@ public:
     void resetBlock() { block = 0; }
 
     virtual void displayStats() const {
-        cout << "\n  ========= " << name << " Stats =========" << endl;
+        cout << "\n  ========= " << name << " Stats ============================" << endl;
         cout << "  HP    : " << currentHp << " / " << maxHp << endl;
         cout << "  Cards :" << endl;
         atkCard->display();
         blkCard->display();
         healCard->display();
-        cout << "  =====================================\n" << endl;
+        cout << "\n  ======================================================\n" << endl;
     }
 
     virtual void upgradeCardsToTier(int tier) = 0;
@@ -317,8 +317,11 @@ class Game {
         int choice;
         while (true) {
             cout << "  >> Your choice (1-" << max << "): ";
+
             if (cin >> choice && choice >= 1 && choice <= max) {
                 cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "  =====================================================\n";
+
                 return choice;
             }
             cin.clear();
@@ -373,12 +376,12 @@ class Game {
     // ---------- character selection ----------
     void showCharacterSelection() {
         clearScreen();
-        cout << "\n  ============ SELECT YOUR CHARACTER ============\n";
-        cout << "  1) Ironclad  - High HP, std dmg, good block, low heal\n";
+        cout << "\n  ============ SELECT YOUR CHARACTER ==============\n";
+        cout << "  \n  1) Ironclad  - High HP, std dmg, good block, low heal\n";
         cout << "  2) Silent    - Low HP,  high dmg, std block,  high heal\n";
         cout << "  3) Defect    - High HP, std dmg, high block,  low heal\n";
         cout << "  4) Watcher   - Low HP,  high dmg, less block, high heal\n";
-        cout << "  ===================================================\n";
+        cout << "  \n  ===================================================\n";
 
         int choice = getMenuChoice(4);
         delete player;
@@ -410,18 +413,20 @@ class Game {
     // ---------- Combat ----------
     // Returns true if the player is still alive after the battle.
     void playPlayerTurn(Monster* enemy) {
-        clearScreen();
         int actionsLeft = 3;
-        cout << "\n  ========== YOUR TURN ==========\n";
+        cout << "\n  >>> YOUR TURN \n";
         cout << "  You may play 3 cards this turn.\n";
 
         while (actionsLeft > 0 && player->isAlive() && !enemy->isDefeated()) {
+            cout << "\n  --------- Battle Info -------------------";
             cout << "\n  [Actions left: " << actionsLeft << "]\n";
             cout << "  " << player->getName() << " HP: "
                  << player->getHp() << "/" << player->getMaxHp()
                  << "  |  Block: " << player->getBlock() << endl;
             enemy->displayHp();
+            cout << "  ------------------------------------------\n";
             showCardMenu();
+
 
             int choice = getMenuChoice(3);
 
@@ -440,10 +445,9 @@ class Game {
     }
 
     void playEnemyTurn(Monster* enemy) {
-        clearScreen();
+        // clearScreen();
         if (!enemy || enemy->isDefeated() || !player->isAlive()) return;
         int dmg = enemy->attackRoll();
-        
         cout << "\n  ---------- ENEMY TURN ----------\n";
         cout << "  " << enemy->getName() << " attacks for "
              << dmg << " damage!\n";
@@ -496,9 +500,11 @@ class Game {
                 cout << "  >> Your cards have been upgraded to Tier 2! <<\n";
                 player->upgradeCardsToTier(2);
             } else if (currentLevel == 9) {
+                clearScreen();
                 cout << "  >> Your cards have been upgraded to Tier 3! <<\n";
                 player->upgradeCardsToTier(3);
             } else if (currentLevel == 12) {
+                clearScreen();
                 cout << "  >> Your cards have been upgraded to Tier 4! <<\n";
                 player->upgradeCardsToTier(4);
             }
@@ -531,8 +537,11 @@ public:
 
     void run() {
         while (true) {
-            cout << "\n\n  ######### SPIRE RPG #########\n";
-            cout << "  1) Start Game\n";
+            // cout << "______________________________________________________________" ;
+            clearScreen();
+            cout << "\n\n <<--------------- SLAY THE SPIRE --------------->> \n";
+            // cout << "______________________________________________________________" << endl;
+            cout << "  \n  1) Start Game\n";
             cout << "  2) Exit\n";
             int m = getMenuChoice(2);
             if (m == 2) {
